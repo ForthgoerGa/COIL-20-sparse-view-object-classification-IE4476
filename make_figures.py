@@ -129,7 +129,7 @@ def fig_acc_vs_dim(R, ms=(4, 8, 18)):
         ax.text(n - N_OBJ, 0.03, "n−c ", fontsize=6.5, color=MUTED, ha="right")
         ax.set_xscale("log"); ax.set_xlim(1, n); ax.set_ylim(0, 1.005)
         ax.set_title(f"{m} training views (n = {n})")
-        ax.set_xlabel("Number of dimensions kept")
+        ax.set_xlabel("Retained features $k$")
         pct(ax)
     axes[0].set_ylabel("Test accuracy (%)")
     fig.tight_layout(w_pad=0.6)
@@ -207,7 +207,7 @@ def fig_spectrum(R, ms=(4, 18)):
         ax.axvline(mm, color=MUTED, lw=0.7, ls=(0, (1, 2)))
         ax.axvline(rw, color=MUTED, lw=0.7, ls=(0, (1, 2)))
         lo = lam[:rw].min() / 3
-        ax.text(mm, lo, " m", fontsize=6.5, color=MUTED, va="bottom")
+        ax.text(mm, lo, " tail fit", fontsize=6.5, color=MUTED, va="bottom")
         ax.text(rw, lo, " rank", fontsize=6.5, color=MUTED, va="bottom")
         ax.set_yscale("log"); ax.set_ylim(lo, lam[0] * 2); ax.set_xlim(0, len(lam) + 1)
         ax.set_title(f"{m} training views per object (n = {N_OBJ * m})")
