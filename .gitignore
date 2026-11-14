@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Dataset (downloaded by download_data.py)
+data/
+
+# Local only: agent notes and experiment records / outputs
+Agents.md
+AGENTS.md
+records/
+results/
+
+# Editor / OS
+.vscode/
+.idea/
+.claude/
+Thumbs.db

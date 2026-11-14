@@ -1,0 +1,5 @@
+numpy
+scipy
+pillow
+matplotlib
+scikit-learn  # only for check_implementation.py
