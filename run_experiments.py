@@ -63,12 +63,14 @@ def evaluate(Xtr, ytr, Xte, p_star=None):
 
     mu, V, _ = pca_fit(Xtr)
     Ztr, Zte = (Xtr - mu) @ V, (Xte - mu) @ V
-    g = grid_upto(n - 1)
+    K = Ztr.shape[1]                           # min(n-1, d) principal components
+    rw = min(n - c, K)                         # rank of the within-class scatter
+    g = grid_upto(K)
     out["pca_nn"] = (g, nn_curve(Ztr, ytr, Zte, g))
-    g = grid_upto(n - c)                       # pooled covariance has rank n - c
+    g = grid_upto(rw)
     out["pca_maha"] = (g, maha_curve(Ztr, ytr, Zte, g))
 
-    out["lda_nn"] = lda_k_curve(Ztr, ytr, Zte, n - c)      # standard Fisherface
+    out["lda_nn"] = lda_k_curve(Ztr, ytr, Zte, rw)         # standard Fisherface
     preds = np.full((len(g), len(Xte)), -1)                 # Fisherface versus p
     for i, p in enumerate(g):
         W = lda_fit(Ztr, ytr, p)
@@ -80,7 +82,7 @@ def evaluate(Xtr, ytr, Xte, p_star=None):
         out["lda_cv_nn"] = lda_k_curve(Ztr, ytr, Zte, p_star)
 
     U, info = ere_fit(Ztr, ytr)
-    g = grid_upto(n - 1)
+    g = grid_upto(K)
     out["ere_nn"] = (g, nn_curve(Ztr @ U, ytr, Zte @ U, g))
     return out, info
 

@@ -22,10 +22,13 @@ def scatter_matrices(Z, y):
 
 
 def pca_fit(X):
-    """PCA by SVD. Returns (mean, basis d x (n-1), eigenvalues), descending."""
+    """PCA by SVD. Returns (mean, basis d x r, eigenvalues), descending.
+
+    r = min(n-1, d) is the rank of the total scatter matrix.
+    """
     mu = X.mean(axis=0)
     _, s, Vt = np.linalg.svd(X - mu, full_matrices=False)
-    r = len(X) - 1                      # rank of the total scatter matrix
+    r = min(len(X) - 1, X.shape[1])
     return mu, Vt[:r].T, s[:r] ** 2 / len(X)
 
 
@@ -54,10 +57,10 @@ def ere_fit(Z, y, mu_reg=1.0):
     3. Whiten the space with the regularised spectrum (nothing is discarded).
     4. Apply PCA to the whitened training data and keep the leading features.
 
-    Z holds all n-1 PCA features of the centred training data. Working in this
-    subspace gives exactly the same features as working in the full image space,
-    because the regularised whitening maps the span of the training data onto
-    itself, and it avoids a d x d eigen-decomposition.
+    Z holds all PCA features of the centred training data (n-1 of them when
+    n <= d). Working in this subspace gives exactly the same features as working
+    in the full image space, because the regularised whitening maps the span of
+    the training data onto itself, and it avoids a d x d eigen-decomposition.
 
     Returns (U, info): features are Z @ U, info holds the spectra for plotting.
     """

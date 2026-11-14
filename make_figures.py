@@ -277,8 +277,6 @@ def fig_resolution(runs, ms=(4, 8, 18)):
     fig, axes = plt.subplots(1, len(ms), figsize=(7.0, 2.45), sharey=True)
     for ax, m in zip(axes, ms):
         for op, (curve, label) in OPS.items():
-            if op == "lda_std":
-                continue
             st = STYLE[curve]
             mean = [runs[s]["summary"][f"m={m}"]["op"][op]["mean"] for s in sizes]
             std = [runs[s]["summary"][f"m={m}"]["op"][op]["std"] for s in sizes]
@@ -290,9 +288,9 @@ def fig_resolution(runs, ms=(4, 8, 18)):
         ax.set_xlabel("Image dimensionality d")
         pct(ax)
     axes[0].set_ylabel("Test accuracy (%)")
-    axes[0].set_ylim(0.7, 1.005)
+    axes[0].set_ylim(0.3, 1.005)
     fig.tight_layout(w_pad=0.6)
-    legend_below(fig, axes[0], 4)
+    legend_below(fig, axes[0], 3)
     save(fig, "fig8_ablation_image_resolution")
 
 
