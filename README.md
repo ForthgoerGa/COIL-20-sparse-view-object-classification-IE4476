@@ -12,9 +12,9 @@ a function of the number of retained dimensions and of the number of training vi
 </p>
 <p align="center"><em>The 20 COIL-20 objects (top) and an example split: four training views 90° apart, every other view is a test image.</em></p>
 
-Course project for IE4476 (Nanyang Technological University), *Dimensionality
-Reduction for Classification*. Everything is implemented from scratch with NumPy
-and SciPy and checked against scikit-learn.
+An independent numerical linear algebra study of linear subspace dimensionality
+reduction under sparse viewpoint supervision. Everything is implemented from
+scratch with NumPy and SciPy and checked against scikit-learn.
 
 ## Key results
 
